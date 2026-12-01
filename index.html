@@ -1,0 +1,943 @@
+<style>
+  :root{
+    --paper:#FBF5EA;
+    --card:#FFFDF6;
+    --card2:#F6EEDD;
+    --ink:#35251D;
+    --muted:#7C695A;
+    --accent:#B23B2A;
+    --accent-ink:#8C2B1F;
+    --accent-wash:rgba(178,59,42,.07);
+    --gold:#9C7B35;
+    --line:#EADCC5;
+    --nav-bg:rgba(251,245,234,.95);
+    --seal-bg:#B23B2A;
+    --seal-ink:#FFF6E9;
+    --font-display:"Songti SC","STSongti-SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+    --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#201611;
+      --card:#2B1F17;
+      --card2:#342619;
+      --ink:#F2E7D5;
+      --muted:#B9A38C;
+      --accent:#E2755A;
+      --accent-ink:#E8917B;
+      --accent-wash:rgba(226,117,90,.11);
+      --gold:#C9A55E;
+      --line:#463524;
+      --nav-bg:rgba(32,22,17,.95);
+      --seal-bg:#C24832;
+      --seal-ink:#FFF3E4;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#201611;
+    --card:#2B1F17;
+    --card2:#342619;
+    --ink:#F2E7D5;
+    --muted:#B9A38C;
+    --accent:#E2755A;
+    --accent-ink:#E8917B;
+    --accent-wash:rgba(226,117,90,.11);
+    --gold:#C9A55E;
+    --line:#463524;
+    --nav-bg:rgba(32,22,17,.95);
+    --seal-bg:#C24832;
+    --seal-ink:#FFF3E4;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:var(--seal-ink)}
+  a{color:var(--accent-ink)}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0}
+  p{margin:0}
+  main,footer.page,.hero-inner{max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;margin-top:0}
+  .hero-media{position:relative;overflow:hidden}
+  .hero-media img{width:100%;aspect-ratio:2/1;object-fit:cover}
+  .hero-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(24,14,9,.18) 0%,rgba(24,14,9,.42) 55%,rgba(24,14,9,.78) 100%);
+  }
+  .hero-inner{position:relative;margin-top:-118px;z-index:1}
+  .hero-body{
+    color:#FBF2E4;
+    text-shadow:0 1px 14px rgba(20,10,6,.5);
+    padding-bottom:26px;
+  }
+  .hero-body .eyebrow{
+    font-size:14px;letter-spacing:.22em;color:#EFD9A8;margin:0 0 10px;
+  }
+  .hero-body h1{
+    font-size:clamp(40px,11vw,56px);letter-spacing:.06em;line-height:1.15;
+  }
+  .hero-sub{
+    font-size:16.5px;margin:12px 0 0;color:#F3E7CF;max-width:34em;
+  }
+  .hero-meta{
+    list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;padding:0;margin:18px 0 0;
+  }
+  .hero-meta li{
+    font-size:13.5px;letter-spacing:.03em;color:#F8EFDC;
+    border:1px solid rgba(248,239,220,.45);border-radius:999px;padding:4px 13px;
+    backdrop-filter:blur(2px);
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-body>*{animation:rise .8s cubic-bezier(.2,.6,.2,1) both}
+  .hero-body>*:nth-child(2){animation-delay:.12s}
+  .hero-body>*:nth-child(3){animation-delay:.24s}
+  .hero-body>*:nth-child(4){animation-delay:.36s}
+
+  /* ---------- day nav ---------- */
+  .daynav{
+    position:sticky;top:0;z-index:20;
+    background:var(--nav-bg);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .daynav-inner{
+    max-width:680px;margin:0 auto;padding:8px 12px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  }
+  .daynav-inner::-webkit-scrollbar{display:none}
+  .daynav a{
+    flex:0 0 auto;text-decoration:none;color:var(--muted);
+    font-size:14px;letter-spacing:.02em;padding:5px 12px;border-radius:999px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .daynav a.active{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-wash)}
+
+  /* ---------- sections ---------- */
+  main{display:block;padding-bottom:8px}
+  section{scroll-margin-top:64px}
+
+  .overview{
+    display:grid;grid-template-columns:1fr;gap:10px;padding:26px 0 8px;
+  }
+  @media(min-width:560px){.overview{grid-template-columns:1fr 1fr}}
+  .ov-lead{grid-column:1/-1;margin:0;font-size:15.5px;color:var(--muted);max-width:38em}
+  .ov{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;display:grid;gap:2px;
+  }
+  .ov-k{font-size:13px;letter-spacing:.14em;color:var(--gold)}
+  .ov-v{font-size:15.5px}
+  .ov-v b{font-variant-numeric:tabular-nums}
+
+  /* ---------- day ---------- */
+  .day{padding:40px 0 6px}
+  .day-head{
+    display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px;
+  }
+  .day-no{
+    font-size:13px;letter-spacing:.2em;color:var(--gold);
+  }
+  .day-date h2{font-size:31px;letter-spacing:.04em;line-height:1.2;margin-top:2px}
+  .day-date small{
+    font-family:var(--font-body);font-size:15px;font-weight:400;
+    color:var(--muted);letter-spacing:.06em;margin-left:6px;
+  }
+  .seal{
+    writing-mode:vertical-rl;
+    background:var(--seal-bg);color:var(--seal-ink);
+    font-family:var(--font-display);font-size:16px;letter-spacing:.3em;
+    padding:10px 7px;border-radius:4px;
+    box-shadow:0 2px 10px rgba(120,30,15,.28);
+    margin-left:auto;
+  }
+  .day-tags{display:flex;gap:8px;width:100%;margin-top:2px}
+  .tag{
+    font-size:13px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--card);
+  }
+  .tag.t-hotel{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-wash)}
+
+  /* ---------- timeline ---------- */
+  .timeline{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:26px}
+  .timeline::before{
+    content:"";position:absolute;left:4px;top:10px;bottom:10px;width:2px;background:var(--line);
+  }
+  .stop{position:relative;display:grid;grid-template-columns:58px 1fr;gap:14px}
+  .stop::before{
+    content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 3px var(--paper);
+  }
+  .when{
+    padding-left:18px;font-size:13px;letter-spacing:.08em;color:var(--gold);
+    height:max-content;position:sticky;top:64px;
+  }
+
+  /* ---------- poi card ---------- */
+  .poi{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  }
+  .media{position:relative;margin:0}
+  .media img{width:100%;object-fit:cover}
+  .a-43 img{aspect-ratio:4/3}
+  .a-34 img{aspect-ratio:3/4}
+  .a-wide img{aspect-ratio:5/2}
+  .media figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:22px 14px 7px;
+    background:linear-gradient(180deg,transparent,rgba(22,12,7,.74));
+    color:#F7EFE2;font-size:12px;letter-spacing:.06em;
+    font-variant-numeric:tabular-nums;
+  }
+  .poi-body{padding:16px 18px 18px}
+  .poi-body h3{font-size:21px;letter-spacing:.03em;line-height:1.4}
+  .poi-body h3 .en{
+    display:block;font-family:var(--font-body);font-weight:400;
+    font-size:13px;letter-spacing:.1em;color:var(--muted);margin-top:1px;
+  }
+  .lead{margin-top:10px;font-size:15.5px;color:var(--ink)}
+  .meta{margin:14px 0 0;display:grid;gap:7px}
+  .meta>div{display:grid;grid-template-columns:3.6em 1fr;gap:10px;font-size:14.5px}
+  .meta dt{
+    color:var(--gold);letter-spacing:.1em;font-size:13px;padding-top:2px;white-space:nowrap;
+  }
+  .meta dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+  .meta dd .rmb{color:var(--muted)}
+  .note{
+    margin-top:14px;padding:10px 14px;border-left:3px solid var(--accent);
+    background:var(--accent-wash);border-radius:0 8px 8px 0;
+    font-size:14.5px;line-height:1.75;
+  }
+  .note b{
+    color:var(--accent-ink);font-weight:600;letter-spacing:.1em;margin-right:8px;
+  }
+  .note.warn{border-left-width:4px}
+
+  /* ---------- flight / drive strip ---------- */
+  .strip{
+    background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;
+  }
+  .strip .route{
+    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    font-family:var(--font-display);font-size:23px;letter-spacing:.03em;
+    font-variant-numeric:tabular-nums;
+  }
+  .strip .route .arrow{color:var(--accent);font-size:19px}
+  .strip .route small{
+    font-family:var(--font-body);font-size:14px;color:var(--muted);letter-spacing:.04em;
+  }
+  .strip p{margin-top:8px;font-size:14.5px;color:var(--muted)}
+
+  /* ---------- split day (分组行动) ---------- */
+  .crew{
+    display:inline-block;font-size:13px;letter-spacing:.14em;color:var(--seal-ink);
+    background:var(--seal-bg);border-radius:4px;padding:3px 10px;margin-bottom:10px;
+  }
+  .split{display:grid;gap:14px}
+  @media(min-width:600px){.split{grid-template-columns:1fr 1fr;align-items:start}}
+
+  /* ---------- options day ---------- */
+  .opt-no{
+    display:inline-block;font-size:13px;letter-spacing:.14em;color:var(--gold);
+    border:1px solid var(--gold);border-radius:999px;padding:2px 12px;margin-bottom:10px;
+  }
+
+  /* ---------- tips ---------- */
+  .tips{padding:44px 0 6px}
+  .tips>h2,.budget>h2{
+    font-size:27px;letter-spacing:.05em;border-bottom:1px solid var(--line);
+    padding-bottom:12px;margin-bottom:20px;
+  }
+  .tips-grid{display:grid;gap:12px}
+  @media(min-width:560px){.tips-grid{grid-template-columns:1fr 1fr}}
+  .tipcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .tipcard h3{font-size:17.5px;letter-spacing:.06em}
+  .tipcard p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+  .todo{
+    margin:26px 0 0;background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;
+  }
+  .todo h3{font-size:18px;letter-spacing:.08em}
+  .todo ol{margin:10px 0 0;padding-left:0;list-style:none;counter-reset:todo;display:grid;gap:9px}
+  .todo li{
+    counter-increment:todo;font-size:14.5px;line-height:1.7;
+    display:grid;grid-template-columns:26px 1fr;gap:8px;
+  }
+  .todo li::before{
+    content:counter(todo,cjk-ideographic);
+    color:var(--accent-ink);font-family:var(--font-display);font-size:15px;
+  }
+
+  /* ---------- budget ---------- */
+  .budget{padding:40px 0 6px}
+  .bg-row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:11px 2px;border-bottom:1px dashed var(--line);font-size:15px;
+  }
+  .bg-row:first-of-type{border-top:1px dashed var(--line)}
+  .bg-row .price{font-variant-numeric:tabular-nums;color:var(--accent-ink);white-space:nowrap}
+  .bg-row .price small{color:var(--muted)}
+  .budget .fine{margin-top:12px;font-size:13px;color:var(--muted)}
+
+  /* ---------- footer ---------- */
+  footer.page{padding:36px 20px 46px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
+  footer.page .sign{
+    font-family:var(--font-display);font-size:17px;letter-spacing:.2em;color:var(--ink);
+    margin-bottom:8px;
+  }
+  footer.page .src{margin-top:14px;font-size:12px;color:var(--muted);opacity:.85}
+
+  /* ---------- reveal ---------- */
+  html.js .day,html.js .overview,html.js .tips,html.js .budget{
+    opacity:0;transform:translateY(14px);
+    transition:opacity .65s ease,transform .65s ease;
+  }
+  html.js .day.in,html.js .overview.in,html.js .tips.in,html.js .budget.in{
+    opacity:1;transform:none;
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-body>*{animation:none}
+    html.js .day,html.js .overview,html.js .tips,html.js .budget{
+      opacity:1;transform:none;transition:none;
+    }
+  }
+</style>
+
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="hero">
+  <div class="hero-media">
+    <img src="images/bangkok-hero.jpg" alt="曼谷湄南河夜景" width="1400" height="506">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-body">
+      <p class="eyebrow">2027年2月4日 — 2月11日 · 羊年春节</p>
+      <h1>曼谷 · 华欣</h1>
+      <p class="hero-sub">三代同行的暖冬八日——带着爸妈和宝宝，过一个夏天里的春节。</p>
+      <ul class="hero-meta">
+        <li>香港 ⇄ 曼谷 直飞约3小时</li>
+        <li>一家五口同行</li>
+        <li>曼谷4晚 · 华欣3晚</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="daynav" aria-label="按天浏览">
+  <div class="daynav-inner">
+    <a href="#d1">2/4 出发</a>
+    <a href="#d2">2/5 除夕</a>
+    <a href="#d3">2/6 初一</a>
+    <a href="#d4">2/7 周日</a>
+    <a href="#d5">2/8 赴华欣</a>
+    <a href="#d6">2/9 躺平</a>
+    <a href="#d7">2/10 三选一</a>
+    <a href="#d8">2/11 回程</a>
+    <a href="#tips">实用贴士</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="overview">
+    <p class="ov-lead">整体节奏舒缓：曼谷连住四晚不换酒店，华欣连住三晚海边度假，每天只安排一个重点，中午最热的时段留在室内——适合带着宝宝和长辈的春节之行。</p>
+    <div class="ov"><span class="ov-k">八天七晚</span><span class="ov-v"><b>2月4日</b>（周四）出发 · <b>2月11日</b>（周四）回到香港</span></div>
+    <div class="ov"><span class="ov-k">两个城市</span><span class="ov-v">曼谷住 <b>4</b> 晚 → 华欣住 <b>3</b> 晚，中间自驾约3小时</span></div>
+    <div class="ov"><span class="ov-k">两家酒店</span><span class="ov-v">曼谷康莱德 · 华欣安纳塔拉（都有大泳池）</span></div>
+    <div class="ov"><span class="ov-k">航班时间</span><span class="ov-v">去 <b>13:35 → 15:40</b> · 回 <b>09:15 → 13:00</b> 抵港</span></div>
+  </section>
+
+  <!-- ================= D1 ================= -->
+  <section class="day" id="d1">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第一天</span>
+        <h2>2月4日 <small>周四 · 抵达曼谷</small></h2>
+      </div>
+      <div class="day-tags">
+        <span class="tag">曼谷</span>
+        <span class="tag t-hotel">住康莱德</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">下午</span>
+        <div class="strip">
+          <div class="route">13:35 香港 <span class="arrow">✈</span> 15:40 曼谷 <small>飞行约3小时</small></div>
+          <p>泰国比香港慢1小时。落地后取行李、打车约40分钟到1小时（看堵车）到酒店。</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="when">入住</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/conrad-bangkok.jpg" alt="曼谷康莱德酒店" loading="lazy" width="1400" height="1050">
+            <figcaption>Conrad Bangkok · All Seasons Place, Wireless Road</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>康莱德曼谷<span class="en">Conrad Bangkok · 连住四晚不挪窝</span></h3>
+            <p class="lead">曼谷老牌五星，就在伦坡尼公园旁边，去公园、商场、地铁都方便。大大的热带泳池是全家最爱，还有儿童游乐区——宝宝放电、大人休息都合适。行李一放，这里就是我们在曼谷的家。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>87/3 Wireless Road, Lumphini, Bangkok</dd></div>
+              <div><dt>参考价</dt><dd>约 6,000–7,500 泰铢/晚 <span class="rmb">（约¥1,400 · 春节旺季建议尽早订）</span></dd></div>
+              <div><dt>泳池</dt><dd>6:00–21:00</dd></div>
+            </dl>
+            <p class="note"><b>贴士</b>注册一个希尔顿荣誉会员（免费）常有会员价；头一天不排景点，泡泡泳池、附近吃个饭、早点睡。</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= D2 ================= -->
+  <section class="day" id="d2">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第二天</span>
+        <h2>2月5日 <small>周五</small></h2>
+      </div>
+      <span class="seal">除夕</span>
+      <div class="day-tags">
+        <span class="tag">曼谷</span>
+        <span class="tag t-hotel">住康莱德</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">上午</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/lumphini-park.jpg" alt="伦坡尼公园" loading="lazy" width="1400" height="772">
+            <figcaption>Lumphini Park · สวนลุมพินี</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>伦坡尼公园<span class="en">Lumphini Park · 酒店旁边，遛娃第一站</span></h3>
+            <p class="lead">曼谷市中心最大最老的「绿肺」，免费进。湖上有天鹅脚踏船，草地上趴着晒太阳的野生大蜥蜴，宝宝保准看得目不转睛。早晨凉快，本地人打太极、跳操，特别有生活气息。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>Rama IV Road（酒店步行或打车5分钟）</dd></div>
+              <div><dt>时间</dt><dd>4:30–22:00</dd></div>
+              <div><dt>门票</dt><dd>免费 <span class="rmb">（天鹅船另收少量费用）</span></dd></div>
+            </dl>
+            <p class="note"><b>贴士</b>早晨或傍晚去最舒服，避开中午暴晒；园内禁烟。</p>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">午后</span>
+        <article class="poi">
+          <figure class="media a-34">
+            <img src="images/dusit-central-park.jpg" alt="Dusit Central Park 空中花园" loading="lazy" width="1050" height="1400">
+            <figcaption>Dusit Central Park · Suan Dusit Arun 屋顶花园</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>都喜中央公园<span class="en">Dusit Central Park · 2025年新开的地标</span></h3>
+            <p class="lead">楼下是新商场，吹空调、吃饭；楼顶是泰国最大的免费空中花园，种满本土花草还有瀑布水景，看日落一绝。和伦坡尼公园同在一条路上——上午逛公园、中午进商场避暑、傍晚上屋顶，一天刚刚好。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>946 Rama IV Road, Silom（与公园打车5分钟）</dd></div>
+              <div><dt>时间</dt><dd>屋顶花园 6:00–22:00 · 商场 10:00–22:00</dd></div>
+              <div><dt>门票</dt><dd>免费</dd></div>
+            </dl>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">晚上</span>
+        <div class="strip">
+          <div class="route">除夕团圆饭 <small>待定</small></div>
+          <p>可以在都喜中央公园商场或酒店附近挑一家，到了看胃口定；想热闹也可以去商场里的年味装饰旁拍张全家福。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= D3 ================= -->
+  <section class="day" id="d3">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第三天</span>
+        <h2>2月6日 <small>周六 · 分头行动</small></h2>
+      </div>
+      <span class="seal">初一</span>
+      <div class="day-tags">
+        <span class="tag">曼谷</span>
+        <span class="tag t-hotel">住康莱德</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">上午</span>
+        <div class="split">
+          <article class="poi">
+            <div class="poi-body">
+              <span class="crew">爸妈组</span>
+              <figure class="media a-34" style="margin-top:2px">
+                <img src="images/grand-palace.jpg" alt="曼谷大皇宫" loading="lazy" width="1049" height="1400">
+                <figcaption>The Grand Palace · พระบรมมหาราชวัง</figcaption>
+              </figure>
+              <h3 style="margin-top:14px">大皇宫 · 玉佛寺<span class="en">The Grand Palace</span></h3>
+              <p class="lead">泰国的王室宫殿加玉佛寺，金碧辉煌的泰式建筑精华，曼谷第一名片。一早去慢慢逛两三个小时，我们在酒店带宝宝。</p>
+              <dl class="meta">
+                <div><dt>地址</dt><dd>Na Phra Lan Road（打车20–30分钟）</dd></div>
+                <div><dt>时间</dt><dd>8:30–16:30 <span class="rmb">（15:30停止售票，赶早）</span></dd></div>
+                <div><dt>门票</dt><dd>500泰铢/人 <span class="rmb">（约¥106）</span></dd></div>
+                <div><dt>着装</dt><dd>不能穿无袖、短裤短裙、破洞紧身裤；过脚踝长裤＋有袖上衣最稳妥（门口可租围布）</dd></div>
+              </dl>
+              <p class="note"><b>贴士</b>开门就进，避开旅行团和正午高温；路上有人搭话说「皇宫今天关门」是老骗术，别理。</p>
+            </div>
+          </article>
+          <article class="poi">
+            <div class="poi-body">
+              <span class="crew">遛娃组</span>
+              <figure class="media a-34" style="margin-top:2px">
+                <img src="images/emquartier-littlepea.jpg" alt="EmQuartier 商场" loading="lazy" width="933" height="1400">
+                <figcaption>theCOMMONS Thonglor · Little Pea Kids Commons</figcaption>
+              </figure>
+              <h3 style="margin-top:14px">Little Pea 亲子乐园<span class="en">顺路逛 EmQuartier 商场</span></h3>
+              <p class="lead">社区型亲子游乐空间：感官游戏区、乐高、艺术手工，旁边就是咖啡区，宝宝玩我们喝咖啡。注意它不在 EmQuartier 里，在 theCOMMONS Thonglor 商场2楼（BTS Thonglor 站，从 EmQuartier 过去约两站），可以先逛街再过去。</p>
+              <dl class="meta">
+                <div><dt>地址</dt><dd>335 Sukhumvit 55 (Thonglor Soi 17), 2F Play Yard</dd></div>
+                <div><dt>价格</dt><dd>约200泰铢首小时＋100泰铢/加时 <span class="rmb">（4岁以下家长陪同）</span></dd></div>
+                <div><dt>预约</dt><dd>littlepeabkk.com · Line @littlepeabkk</dd></div>
+              </dl>
+              <p class="note"><b>贴士</b>价格是早些年的资料，出发前电话或 Line 确认一下当天开放时间。</p>
+            </div>
+          </article>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="when">晚上</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/dinner-cruise.jpg" alt="湄南河夜景与郑王庙" loading="lazy" width="1400" height="787">
+            <figcaption>Chao Phraya River · 郑王庙夜色</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>湄南河游船晚餐<span class="en">一家五口的「大年初一」大戏</span></h3>
+            <p class="lead">坐船吃晚饭，两岸寺庙和高楼灯光一路慢慢 past 过去，郑王庙夜里亮灯最美。首推大船 Chao Phraya Princess：自助餐孩子挑得着吃的、船大稳当，老人也坐得住。</p>
+            <dl class="meta">
+              <div><dt>推荐</dt><dd>Chao Phraya Princess：成人线上价约950–1,200泰铢，4–10岁约950，<b>4岁以下免费</b>；约19:30登船，全程2小时</dd></div>
+              <div><dt>备选</dt><dd>Wan Fah 泰式复古木船＋古典表演，约1,400–1,800泰铢/人</dd></div>
+              <div><dt>码头</dt><dd>ICONSIAM / River City / Asiatique 等，选顺路的</dd></div>
+            </dl>
+            <p class="note warn"><b>贴士</b>春节期间务必提前3–7天线上订票（Klook 常比门市价便宜近一半）；上船前先上好厕所。</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= D4 ================= -->
+  <section class="day" id="d4">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第四天</span>
+        <h2>2月7日 <small>周日 · 商场日</small></h2>
+      </div>
+      <div class="day-tags">
+        <span class="tag">曼谷</span>
+        <span class="tag t-hotel">住康莱德</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">全天</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/iconsiam.jpg" alt="ICONSIAM 春节装饰" loading="lazy" width="1400" height="1050">
+            <figcaption>ICONSIAM 暹罗天地 · 春节期间的商场装饰</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>ICONSIAM 暹罗天地<span class="en">湄南河边最大的网红商场</span></h3>
+            <p class="lead">一层的 Sook Siam 是室內「水上市场」——真有水道和小木船，汇集全泰国77个府的小吃和手工艺品，一格一格边走边吃，像逛庙会，春节气氛也浓。可以舒舒服服逛大半天。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>299 Charoen Nakhon Road, Khlong San</dd></div>
+              <div><dt>时间</dt><dd>10:00–22:00</dd></div>
+              <div><dt>人均</dt><dd>Sook Siam 小吃约100–300泰铢 <span class="rmb">（约¥21–64）</span></dd></div>
+            </dl>
+            <p class="note"><b>贴士</b>河对岸有免费接驳船（去大皇宫方向顺路）；饭点人多，错峰更舒服。</p>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">穿插</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/childrens-museum.jpg" alt="儿童探索博物馆恐龙展区" loading="lazy" width="1400" height="1050">
+            <figcaption>Bangkok Children's Discovery Museum · 恐龙挖掘区</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>儿童探索博物馆<span class="en">Children's Discovery Museum · 备选/穿插</span></h3>
+            <p class="lead">免费的儿童科技馆：恐龙挖掘沙坑、科学互动展、小超市角色扮演，全室內空调——最适合中午最热的时候放宝宝进去疯玩两小时。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>810 Kamphaeng Phet 4 Rd（乍都乍周末市场旁）</dd></div>
+              <div><dt>时间</dt><dd>周二–周日 10:00–16:00 <span class="rmb">（周一闭馆；2月7日是周日，正好）</span></dd></div>
+              <div><dt>门票</dt><dd>免费</dd></div>
+            </dl>
+            <p class="note warn"><b>注意</b>这个馆2026年曾两度临时闭馆，出发前查一下官方脸书（bkkchildrensmuseum）确认开放再过去。</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= D5 ================= -->
+  <section class="day" id="d5">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第五天</span>
+        <h2>2月8日 <small>周一 · 开去华欣</small></h2>
+      </div>
+      <div class="day-tags">
+        <span class="tag">曼谷 → 华欣 · 自驾约200公里</span>
+        <span class="tag t-hotel">住安纳塔拉</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">早上</span>
+        <div class="strip">
+          <div class="route">曼谷 <span class="arrow">→</span> 华欣 <small>约200公里 · 2.5–3.5小时</small></div>
+          <p>走35号高速转4号公路南下。春节是出行高峰，尽量7点前出城；沿途加油站、休息区不少（还有 Amazon 咖啡），每一两个小时休整一次正适合老人孩子。</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="when">中午</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/khrua-huai-sai.jpg" alt="Khrua Huai Sai 餐厅" loading="lazy" width="1400" height="787">
+            <figcaption>Khrua Huai Sai · ครัวห้วยทราย · 七岩</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>Khrua Huai Sai<span class="en">七岩路上的本地泰餐老店 · 顺路午餐</span></h3>
+            <p class="lead">就在南下华欣的路边上，院子宽敞、停车方便。蒜蓉黄油扇贝、蟹肉煎蛋、烤猪颈肉蘸辣酱是招牌，晚上还有现场音乐——中午来从容些。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>3 Chom Phol Rd, Cha-am（Wat Huai Sai Tai 寺前）</dd></div>
+              <div><dt>时间</dt><dd>11:00–22:00 <span class="rmb">（周三休息）</span></dd></div>
+              <div><dt>人均</dt><dd>251–500泰铢 <span class="rmb">（约¥53–106）</span></dd></div>
+            </dl>
+            <p class="note warn"><b>行程微调</b>原计划10日来吃——但这家周三休息、10日恰好是周三！它在七岩、就在今天南下路上，所以改到今天中午顺路吃最合适。菜量足，合家点菜分着吃划算。</p>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">下午</span>
+        <article class="poi">
+          <figure class="media a-wide">
+            <img src="images/anantara-huahin.jpg" alt="安纳塔拉华欣度假酒店海滩" loading="lazy" width="1400" height="437">
+            <figcaption>Anantara Hua Hin Resort · 官方海滩实景</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>安纳塔拉华欣<span class="en">Anantara Hua Hin Resort · 连住三晚</span></h3>
+            <p class="lead">安纳塔拉全球第一家店，2025年11月刚完成大改造重新开业：泰式村落小楼藏在热带花园里，推门就是海滩。新的儿童俱乐部、小小农场、泰拳网球攀岩都有，两个泳池一个全家戏水一个大人静养——老人小孩各得其所。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>43/1 Phetkasem Road, Hua Hin</dd></div>
+              <div><dt>入住</dt><dd>15:00入住 · 12:00退房 <span class="rmb">（宝宝0–3岁不计费）</span></dd></div>
+              <div><dt>参考价</dt><dd>约¥2,140/晚含双早——预算宽裕，可以选推门入泳池的 Pool Access 房</dd></div>
+              <div><dt>电话</dt><dd>+66 32 520 250</dd></div>
+            </dl>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">傍晚</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/hua-hin-nightmarket.jpg" alt="华欣夜市" loading="lazy" width="1400" height="1050">
+            <figcaption>Hua Hin Night Market · 华欣火车站旁</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>华欣夜市<span class="en">Hua Hin Night Market</span></h3>
+            <p class="lead">华欣火车站旁边最热闹的一条街，太阳一下山整条街亮起灯，烤海鲜的香味飘满空气。现炒泰式河粉、蚵仔煎、芒果糯米饭都是招牌，走累随时坐下歇脚。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>Phetkasem Rd（华欣火车站对面）</dd></div>
+              <div><dt>时间</dt><dd>约18:00–24:00</dd></div>
+              <div><dt>价格</dt><dd>河粉/蚵仔煎约80–100泰铢/份；海鲜按重量时价</dd></div>
+            </dl>
+            <p class="note"><b>贴士</b>吃海鲜先挑活的再称重、问清价格再下单；全程用现金。想清爽些，旁边的 Tamarind Market（周四–日 17:00–22:30）更安静。</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= D6 ================= -->
+  <section class="day" id="d6">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第六天</span>
+        <h2>2月9日 <small>周二 · 酒店躺平日</small></h2>
+      </div>
+      <div class="day-tags">
+        <span class="tag">华欣</span>
+        <span class="tag t-hotel">住安纳塔拉</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">白天</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/hua-hin-beach.jpg" alt="华欣海滩日落" loading="lazy" width="1400" height="875">
+            <figcaption>Hua Hin Beach · 酒店出门就是海</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>酒店躺平<span class="en">什么都不用安排的一天</span></h3>
+            <p class="lead">睡到自然醒，早饭慢慢吃。儿童俱乐部、小小农场、两个泳池、泰拳课网球课……酒店里的活动一天都玩不完，沙滩上挖挖沙看看日落，怎么舒服怎么来。</p>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">午后</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/loch-camp.jpg" alt="Loch Camp 亲子营地餐厅" loading="lazy" width="1400" height="787">
+            <figcaption>Loch Camp · 拷涛水库边的亲子营地餐厅</figcaption>
+          </figure>
+          <div class="poi-body">
+            <h3>Loch Camp 亲子餐厅<span class="en">露营风 · 有溪流滑梯，宝宝撒欢</span></h3>
+            <p class="lead">华欣近郊拷涛水库边的营地餐厅：一片绿意里藏着小瀑布和溪流，孩子有滑梯、索道可以疯玩，大人坐着喝咖啡看风景。市区过去15–20分钟车程。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>83/155 Prarachdamri Rd, Nong Kae, Hua Hin</dd></div>
+              <div><dt>时间</dt><dd>周一–四 11:00–20:00 · 周五–日 11:00–21:00</dd></div>
+              <div><dt>价格</dt><dd>门票约80泰铢/人 · 人均餐饮150–300泰铢</dd></div>
+            </dl>
+            <p class="note warn"><b>注意</b>网上有「周二休息」的另一种说法，而2月9日正好是周二——出发前打个电话确认（+66 88 985 7474）。给宝宝带替换衣物和驱蚊液，玩水机会多。</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= D7 ================= -->
+  <section class="day" id="d7">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第七天</span>
+        <h2>2月10日 <small>周三 · 三选一</small></h2>
+      </div>
+      <div class="day-tags">
+        <span class="tag">华欣周边</span>
+        <span class="tag t-hotel">住安纳塔拉</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">全天</span>
+        <article class="poi">
+          <div class="poi-body">
+            <h3>今天三个方案<span class="en">到时候看天气和心情挑一个</span></h3>
+            <p class="lead">动静都有的三个选择：想刺激去开越野摩托，想看动物去动物园喂长颈鹿，想清静进山坐溪边喝咖啡。都在华欣周边一小时车程内。</p>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">方案一</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/chaam-atv.jpg" alt="Cha-Am ATV Park 越野摩托" loading="lazy" width="1400" height="1400">
+            <figcaption>Cha-Am ATV Park · 七岩郊外越野场</figcaption>
+          </figure>
+          <div class="poi-body">
+            <span class="opt-no">刺激派</span>
+            <h3>七岩 ATV 越野公园<span class="en">Cha-Am ATV Park</span></h3>
+            <p class="lead">68亩的越野场地，主打 ATV 四轮摩托冲土坡，还有彩弹射击、气枪对战和射箭，全程有教练带。爸爸带孩子放电、妈妈观战拍照，玩两三小时刚好。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>KM.#198 Soi Borkam, Cha-am（华欣过去30–40分钟）</dd></div>
+              <div><dt>时间</dt><dd>约9:00–17:30</dd></div>
+              <div><dt>价格</dt><dd>OTA套餐约1,154–1,449泰铢/成人 <span class="rmb">（园内现场价目未核实）</span></dd></div>
+            </dl>
+            <p class="note"><b>贴士</b>提前电话或脸书预约场次（+66 95 828 9454）；穿深色耐脏衣＋包脚鞋，彩弹有颜料痕；行前电话确认价格和保险。</p>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">方案二</span>
+        <article class="poi">
+          <figure class="media a-43">
+            <img src="images/huahin-safari.jpg" alt="华欣野生动物园" loading="lazy" width="1400" height="902">
+            <figcaption>Hua Hin Safari &amp; Adventure Park</figcaption>
+          </figure>
+          <div class="poi-body">
+            <span class="opt-no">动物派</span>
+            <h3>华欣野生动物园<span class="en">Hua Hin Safari &amp; Adventure Park</span></h3>
+            <p class="lead">华欣口碑前列的动物园：招牌是和长颈鹿近距离拍照、亲手喂食，还有老虎、狮子、大象。全程约4小时，坐车游园，老人不累、宝宝喂到心软。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>333/3 Soi Moo Baan Hua Na, Thap Tai, Hua Hin</dd></div>
+              <div><dt>时间</dt><dd>8:00–17:00</dd></div>
+              <div><dt>价格</dt><dd>成人约900–1,200泰铢 · 儿童约半价；长颈鹿喂食套票约1,290–1,650</dd></div>
+            </dl>
+            <p class="note"><b>贴士</b>上午去凉快、动物活跃，长颈鹿名额有限先玩；Klook / Trip.com 可提前订。</p>
+          </div>
+        </article>
+      </li>
+      <li class="stop">
+        <span class="when">方案三</span>
+        <article class="poi">
+          <figure class="media a-34">
+            <img src="images/nani-cafe.jpg" alt="Nabi Cafe 河边咖啡" loading="lazy" width="1054" height="1400">
+            <figcaption>Nabi Cafe · 岗卡章山里的河边咖啡馆</figcaption>
+          </figure>
+          <div class="poi-body">
+            <span class="opt-no">清静派</span>
+            <h3>Nabi Cafe 河边咖啡<span class="en">Kaeng Krachan · 单程1小时多</span></h3>
+            <p class="lead">藏在岗卡章山里的河边咖啡馆：座位就挨着奔流的溪水，喝咖啡吃甜点，还有蝴蝶屋可以逛。园区用高尔夫球车接驳进山，老人不用走远路，宝宝在溪边玩水正开心。</p>
+            <dl class="meta">
+              <div><dt>地址</dt><dd>Nana Resort, Kaeng Krachan, Phetchaburi</dd></div>
+              <div><dt>时间</dt><dd>9:00–20:00</dd></div>
+              <div><dt>价格</dt><dd>冰拿铁75泰铢 · 芝士蛋糕130泰铢 <span class="rmb">（人均约100–200泰铢）</span></dd></div>
+            </dl>
+            <p class="note"><b>贴士</b>给宝宝带溯溪鞋或凉鞋；山里蚊虫多备驱蚊液；建议上午出发、午后返程，避开傍晚山路。</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= D8 ================= -->
+  <section class="day" id="d8">
+    <header class="day-head">
+      <div class="day-date">
+        <span class="day-no">第八天</span>
+        <h2>2月11日 <small>周四 · 回家</small></h2>
+      </div>
+      <div class="day-tags">
+        <span class="tag">华欣 → 曼谷机场 → 香港</span>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="stop">
+        <span class="when">凌晨</span>
+        <div class="strip">
+          <div class="route">华欣 <span class="arrow">✈</span> 09:15 曼谷 <span class="arrow">→</span> 13:00 香港</div>
+          <p>早班机要赶早：凌晨4点左右从华欣出发，车程约3小时，07:15前到机场办理托运。</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="when">备选</span>
+        <div class="strip">
+          <div class="route">想不那么赶？</div>
+          <p>也可以10日晚上先回曼谷住机场旁，或者改签下午的航班——到时候大家一起商量定。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= TIPS ================= -->
+  <section class="tips" id="tips">
+    <h2>给爸妈的实用贴士</h2>
+    <div class="tips-grid">
+      <div class="tipcard">
+        <h3>时差与联系</h3>
+        <p>泰国比香港/内地慢1小时。出发前买好泰国流量卡或开通漫游——打车软件（Bolt / Grab）都要网络。</p>
+      </div>
+      <div class="tipcard">
+        <h3>天气与穿衣</h3>
+        <p>2月是泰国旱季最好的时候：白天30–32°C短袖就行，早晚20°C出头，带件薄外套。紫外线非常强——高倍防晒、遮阳帽、太阳镜都备上。</p>
+      </div>
+      <div class="tipcard">
+        <h3>钱</h3>
+        <p>货币是泰铢，1元人民币约4.7泰铢。商场餐厅可以刷卡，夜市小店只收现金，出发前换一些。100泰铢约等于21块钱，心里有个数就行。</p>
+      </div>
+      <div class="tipcard">
+        <h3>证件</h3>
+        <p>护照随身带好，机票酒店订单截图存手机。目前中泰互免签证（出行前我们再确认一次政策），护照有效期记得检查。</p>
+      </div>
+      <div class="tipcard">
+        <h3>宝宝装备</h3>
+        <p>防晒、驱蚊液、泳衣泳圈、速干衣和替换衣物、遮阳帽、常用药——这几样是天天用得上的。</p>
+      </div>
+      <div class="tipcard">
+        <h3>坐车与安全</h3>
+        <p>泰国靠左行驶，过马路先看右边。自驾的安全座椅提前跟租车行订好；车上备点零食和水。</p>
+      </div>
+      <div class="tipcard">
+        <h3>节奏</h3>
+        <p>每天的安排都留了弹性，累了就回酒店。中午最热的时段尽量在室内，上午傍晚出门最舒服。</p>
+      </div>
+      <div class="tipcard">
+        <h3>大皇宫着装</h3>
+        <p>2月6日爸妈去大皇宫：过脚踝的长裤＋有袖上衣，不能穿短裤短裙无袖紧身裤，凉鞋可以。</p>
+      </div>
+    </div>
+
+    <div class="todo">
+      <h3>出发前我们要确认的几件事</h3>
+      <ol>
+        <li>儿童探索博物馆2月是否正常开放（查官方脸书 bkkchildrensmuseum）</li>
+        <li>Loch Camp 周二（2月9日）是否营业：+66 88 985 7474</li>
+        <li>ATV 或动物园提前1–2天电话/线上预约场次</li>
+        <li>游船晚餐提前3–7天线上订票（Klook 比门市便宜）</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= BUDGET ================= -->
+  <section class="budget" id="budget">
+    <h2>费用参考</h2>
+    <div class="bg-row"><span>往返机票（含税）</span><span class="price">约 ¥2,500/人 <small>×5人</small></span></div>
+    <div class="bg-row"><span>康莱德 · 曼谷 4晚</span><span class="price">约 ¥1,400/晚</span></div>
+    <div class="bg-row"><span>安纳塔拉 · 华欣 3晚（含双早）</span><span class="price">约 ¥2,140/晚</span></div>
+    <div class="bg-row"><span>大皇宫门票</span><span class="price">500泰铢/人 <small>约¥106</small></span></div>
+    <div class="bg-row"><span>游船晚餐（初一晚）</span><span class="price">约950–1,200泰铢/人 <small>4岁以下免费</small></span></div>
+    <div class="bg-row"><span>吃饭购物</span><span class="price">丰俭由人</span></div>
+    <p class="fine">价格为调研参考价，春节旺季会有浮动，以预订时为准；酒店两家都可免费取消的价先锁房。</p>
+  </section>
+
+</main>
+
+<footer class="page">
+  <p class="sign">祝旅途愉快</p>
+  <p>行程细节以出行前最终确认为准。</p>
+  <p class="src">图片来源：Wikimedia Commons（康莱德、伦坡尼公园、都喜中央公园、大皇宫、郑王庙夜景、ICONSIAM、儿童博物馆、华欣夜市与海滩）及安纳塔拉官网、Trip.com / Wongnai 店家页面，仅供参考。</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 逐日浮现 */
+  var targets = document.querySelectorAll('.day, .overview, .tips, .budget');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.04});
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('in'); });
+  }
+  /* 导航高亮 */
+  var links = document.querySelectorAll('.daynav a');
+  var map = {};
+  links.forEach(function(a){ var id = a.getAttribute('href').slice(1); map[id] = a; });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var a = map[e.target.id];
+      if (!a) return;
+      if (e.isIntersecting) {
+        links.forEach(function(l){ l.classList.remove('active'); });
+        a.classList.add('active');
+        a.scrollIntoView({block:'nearest', inline:'center', behavior: reduce ? 'auto' : 'smooth'});
+      }
+    });
+  }, {rootMargin:'-30% 0px -60% 0px'});
+  ['d1','d2','d3','d4','d5','d6','d7','d8','tips'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+})();
+</script>
